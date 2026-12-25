@@ -1,0 +1,2 @@
+golge_ezgi.mp3: "Halloween Funny Horror Version 6 (Creepy and Simple)", bombinsound, Pixabay (621415).
+Pixabay İçerik Lisansı. Kesilip kesintisiz döner hale getirildi (tools/ic_golge_ses.py); yalnız oyunun parçası olarak kullanılır, tek başına dağıtılmaz.

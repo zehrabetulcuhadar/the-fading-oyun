@@ -1,0 +1,9 @@
+{
+"yazi":[
+{"yer": "Belediye", "x": 252.6, "y": 14.324, "z": 200, "yaw": 3.1416, "soz": "önce", "sayi": "4", "m": "Duvarda tebeşirle bir yazı var: “önce 4”. Çekerken duvar bomboştu."},
+{"yer": "Kahvehane", "x": 197, "y": 13.688, "z": 255.5, "yaw": 0, "soz": "sonra", "sayi": "1", "m": "Duvarda tebeşirle bir yazı var: “sonra 1”. Gözle bakınca orada yalnız çatlak sıva var."},
+{"yer": "İlkokul", "x": 320.3, "y": 24.169, "z": 245, "yaw": 3.1416, "soz": "en son", "sayi": "7", "m": "Duvarda tebeşirle bir yazı var: “en son 7”. Harfler bir çocuğun elinden çıkmış gibi."},
+{"yer": "Gar", "x": 170, "y": 8.525, "z": 132.5, "yaw": 0, "soz": "biz gitmedik", "m": "Duvarda “biz gitmedik” yazıyor. Son tren kalkarken burada kim kaldıysa hâlâ burada."},
+{"yer": "Hastane", "x": 415.35, "y": 38.349, "z": 347, "yaw": 0, "soz": "ışığı söndürmeyin", "m": "Duvarda “ışığı söndürmeyin” yazıyor. Son harf aşağı doğru kayıp gitmiş."},
+{"yer": "Sinema", "x": 202, "y": 12.326, "z": 339.8, "yaw": -1.5708, "soz": "arkanda", "m": "Duvarda tek kelime var: “arkanda”."}
+]}

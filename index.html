@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>The Fading: Soluk Kasabası</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#050708;color:#d9d4c8;font:17px/1.5 Georgia,serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#c{display:block;width:100vw;height:100vh;touch-action:none}
+#start{position:fixed;inset:0;display:grid;align-content:end;justify-items:start;padding:clamp(24px,6vw,84px);background:linear-gradient(to top,#040606e6,#04060640 55%,transparent);transition:opacity 1.2s;pointer-events:none}
+.in #start{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+h1{font-weight:400;font-size:clamp(40px,6.4vw,76px);line-height:1;margin:0 0 10px;letter-spacing:.01em}
+p{margin:0 0 26px;max-width:46ch;color:#b9b5aa}
+#load{display:grid;gap:10px;color:#b9b5aa}#bar{width:min(300px,70vw);height:2px;background:#ffffff26}#bar i{display:block;height:100%;width:0;background:#e2a55c}
+button{font:inherit;color:inherit;background:none;border:1px solid #d9d4c880;min-height:48px;padding:10px 30px;cursor:pointer;pointer-events:auto;border-radius:0}
+button:hover,button:focus-visible{background:#d9d4c8;color:#0a0c0c;outline:none}
+#help{position:fixed;left:0;right:0;bottom:28px;text-align:center;opacity:0;transition:opacity 1.5s;pointer-events:none;color:#cfcabd;text-shadow:0 1px 6px #000}
+.in #help{opacity:.85}.in #help.out{opacity:0}
+#fps{position:fixed;right:14px;top:10px;font-size:14px;color:#8d8c85;pointer-events:none}
+#fps{white-space:pre;text-align:right}#fps.on{font:13px/1.55 ui-monospace,Consolas,monospace;color:#d9d4c8;background:#050708c4;padding:10px 14px}
+#tb{position:fixed;right:18px;bottom:22px;display:none}
+#mb{position:fixed;left:14px;top:10px;display:none}
+#menu{position:fixed;inset:0;display:grid;align-content:safe center;justify-items:center;gap:26px;padding:24px;background:#050708c9;overflow:auto}
+#menu h2{font-weight:400;font-size:38px;line-height:1;margin:0}#menu .r{display:grid;gap:10px;width:min(520px,88vw)}#menu .o{display:flex;flex-wrap:wrap;gap:8px}
+#menu .o button{padding:8px 18px;min-height:44px;flex:1 1 90px}#menu [aria-pressed=true]{background:#d9d4c8;color:#0a0c0c}#menu input{width:100%;accent-color:#e2a55c;min-height:30px}
+#menu small{color:#a9a59a;font-size:15px}
+#err small{display:block;margin:26px auto 0;max-width:70ch;color:#a9a59a;font-size:14px}#err h2{font-weight:400;margin:0 0 12px}#err p{max-width:46ch;margin:0 auto 24px;line-height:1.55}#err{z-index:60;position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;background:#050708}
+#yer{position:fixed;left:26px;top:20px;opacity:0;pointer-events:none;font:19px/1.3 "Courier Prime","Courier New",monospace;color:#d9d4c8;text-shadow:0 1px 8px #000,0 0 2px #000;display:grid;gap:2px}#yer small{font-size:15px;color:#b9b5aa}
+.in #yer.gel{opacity:.92;animation:gel 1.4s ease-out}@keyframes gel{from{opacity:0}}
+#hb{position:fixed;left:14px;top:66px;display:none}
+#harita{position:fixed;inset:0;background:#050708f2;display:grid;grid-template-columns:minmax(0,auto) minmax(0,430px);grid-template-rows:100%;justify-content:center;gap:28px;padding:18px}#harita canvas{max-width:100%;max-height:100%;object-fit:contain;align-self:center;justify-self:end}
+#hy{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;color:#b9b5aa;align-self:stretch}#hl{overflow:auto;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:14px}#hl button{display:block;width:100%;min-height:0;border:0;padding:5px 8px;text-align:left;font-size:16px;line-height:1.3;break-inside:avoid}#hk{justify-self:start}
+@media(max-width:820px){#harita{grid-template-columns:100%;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}#harita canvas{justify-self:center}}
+.t{display:none}@media(pointer:coarse){.t{display:inline}.d{display:none}.in #tb,.in #mb,.in #hb{display:block}#yer{left:140px;right:140px;top:12px;text-align:center}#help{bottom:88px}.in #sag{display:grid}#et b{display:none!important}}
+#et,#yazi{position:fixed;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .18s;text-shadow:0 1px 6px #000,0 0 2px #000}#et.gel,#yazi.gel{opacity:1}
+#et{top:calc(50% + 54px)}#et b{display:inline-block;min-width:30px;border:1px solid #d9d4c8b0;padding:0 8px;margin-right:10px;font-weight:400;background:#0507088c}#yazi{bottom:92px;padding:0 24px;font-size:20px;transition:opacity .5s}
+.kul::after{content:"";position:fixed;left:calc(50% - 2.5px);top:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:#e8e2d4;box-shadow:0 0 4px #000;pointer-events:none}
+#kagit,#kod{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#050708b8}
+#kagit article{width:min(560px,92vw);max-height:86vh;overflow:auto;padding:clamp(24px,5vw,46px);background:#cfc3a2 linear-gradient(115deg,#d8cdae,#bfb18c 70%,#c9bc98);color:#2b231b;box-shadow:0 18px 60px #000c;display:grid;gap:18px}
+#kagit h2,#kod h2{font-weight:400;font-size:28px;line-height:1.15;margin:0}#kagit p{margin:0;color:inherit;white-space:pre-line;max-width:none;font-size:18px}#kagit small{font-style:italic;font-size:16px}#kagit small:empty{display:none}#kagit button{justify-self:start;border-color:#2b231b90}#kagit button:hover,#kagit button:focus-visible{background:#2b231b;color:#d8cdae}
+#kod form{display:grid;gap:16px;justify-items:center;padding:34px 40px;background:#121716;border:1px solid #d9d4c840}#kod input{width:220px;font:38px/1.2 "Courier New",monospace;letter-spacing:.3em;text-align:center;color:#e8e2d4;background:#050708;border:1px solid #d9d4c870;padding:8px 0 8px .3em}#kod .o{display:flex;gap:10px}
+#canta{position:fixed;inset:0;touch-action:none;cursor:grab}#canta:active{cursor:grabbing}#canta>h1{position:absolute;left:clamp(20px,3.4vw,46px);top:clamp(16px,3.2vh,34px);font-size:34px;margin:0}
+#cb2{position:absolute;right:clamp(20px,4vw,64px);top:clamp(70px,17vh,170px);width:min(390px,34vw);max-height:56vh;overflow:auto;display:grid;gap:14px;justify-items:start;cursor:auto;text-shadow:0 1px 8px #000}#cb2 h2{font-weight:400;font-size:30px;line-height:1.15;margin:0}#cb2 p{margin:0;color:#cbc6b9;white-space:pre-line;font-size:18px}
+#cp{width:100%;height:6px;background:#ffffff24}#cp i{display:block;height:100%;background:#e2a55c}#ct:disabled{opacity:.55;cursor:default;background:none;color:inherit}
+#cl{position:absolute;left:0;right:0;bottom:clamp(16px,3vh,30px);display:flex;gap:10px;overflow-x:auto;padding:4px clamp(20px,3.4vw,46px);touch-action:pan-x;cursor:auto}#cl button{position:relative;flex:none;width:92px;height:92px;min-height:0;padding:0;border-color:#d9d4c838;background:#0507088c}#cl button:hover,#cl button:focus-visible{background:#0507088c;border-color:#d9d4c8}#cl [aria-pressed=true]{border-color:#e2a55c}#cl img{display:block;width:100%;height:100%}#cl span{position:absolute;right:7px;bottom:2px;font-size:18px;color:#e8e2d4;text-shadow:0 0 4px #000}
+#ck{position:absolute;right:clamp(16px,3vw,40px);top:clamp(14px,2.6vh,28px);padding:8px 20px;min-height:44px}
+body:has(#canta:not([hidden])) :is(#yer,#fps,#yazi,#et,#sag,#tb,#mb,#hb,#help,#sifa){visibility:hidden}
+@media(max-height:480px){#cl button{width:66px;height:66px}#cb2{top:68px;max-height:calc(100vh - 172px);gap:8px}#cb2 h2{font-size:24px}#cb2 p{font-size:16px;line-height:1.4}}
+@media(max-aspect-ratio:9/10){#cb2{left:20px;right:20px;width:auto;top:auto;bottom:140px;max-height:30vh}#canta::before{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#0a090800,#0a0908e6 34%);pointer-events:none}}
+#vz{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:0}#vz>div{position:absolute;left:50%;top:50%;width:var(--k,60vh);height:var(--k,60vh);transform:translate(-50%,-50%);border-radius:4.5%;box-shadow:0 0 0 200vmax #040404,inset 0 0 calc(var(--k,60vh)*.09) calc(var(--k,60vh)*.012) #000}#vz i{position:absolute;inset:9%;opacity:.42;--c:#e8e2d4;background:linear-gradient(var(--c),var(--c)) 0 0/26px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 26px,linear-gradient(var(--c),var(--c)) 100% 0/26px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 26px,linear-gradient(var(--c),var(--c)) 0 100%/26px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 26px,linear-gradient(var(--c),var(--c)) 100% 100%/26px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 26px;background-repeat:no-repeat}#vz span{position:absolute;left:0;right:0;top:calc(100% + 12px);text-align:center;font-size:18px;color:#b9b5aa}
+.vizor :is(#et,#yer,#fps,#help){visibility:hidden}.vizor.kul::after{display:none}.vizor #yazi{bottom:auto;top:26px}
+#dk{position:fixed;left:50%;bottom:34px;width:76px;height:76px;min-height:0;padding:0;border-radius:50%;transform:translateX(-50%)}.vizor :is(#tb,#mb,#hb,#sag button:not(#fb)){display:none!important}@media(pointer:fine){#dk,#fb{display:none!important}}
+#sifa{position:fixed;left:50%;bottom:78px;width:min(220px,50vw);height:5px;transform:translateX(-50%);background:#ffffff2b;pointer-events:none}#sifa i{display:block;height:100%;background:#d9d4c8}
+#sag{position:fixed;right:18px;bottom:86px;display:none;gap:10px;justify-items:end}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="start"><h1>Soluk</h1><p>Yarım kalmış bir inşaatta uyandın. Yağmur dinmiyor, sokaklarda elinde lambayla biri dolaşıyor.</p>
+<div id="load"><span>Kasaba yükleniyor</span><div id="bar"><i></i></div></div><button id="go" hidden>Kasabaya çık</button></div>
+<div id="help"><span class="d">W A S D ile yürü, fare ile bak, Shift ile hızlan, E ile kapı ve çekmece aç, C ile eğil, boşluk ile zıpla, F ile fener, R ile pil tak, V ile fotoğraf makinesi, H ile sargı, T ile radyo, I ile çanta, M ile harita, Esc ile ayarlar</span><span class="t">Solda sürükleyerek yürü, sağda sürükleyerek bak</span></div>
+<div id="fps"></div><button id="tb">Fener</button><button id="mb">Ayarlar</button><button id="hb">Harita</button>
+<div id="vz" aria-hidden="true" hidden><div><i></i><span></span></div></div><div id="sifa" hidden><i></i></div>
+<button id="dk" hidden>Çek</button><div id="sag"><button id="rb" hidden>Radyo</button><button id="fb" hidden>Makine</button><button id="kb">Kullan</button><button id="zb">Zıpla</button><button id="eb">Eğil</button><button id="cb">Çanta</button></div>
+<div id="et"><b>E</b><span></span></div><div id="yazi" role="status"></div>
+<div id="yer"><span></span><small id="saat"></small></div>
+<div id="harita" role="dialog" aria-modal="true" aria-label="Kasaba haritası" hidden><canvas id="hc"></canvas><div id="hy"><span>Gitmek istediğin yere tıkla.</span><nav id="hl"></nav><button id="hk">Kapat</button></div></div>
+<div id="kagit" role="dialog" aria-modal="true" hidden><article><h2></h2><p></p><small></small><button>Kapat</button></article></div>
+<div id="kod" role="dialog" aria-modal="true" hidden><form><h2></h2><input inputmode="numeric" autocomplete="off" aria-label="Şifre"><small></small><div class="o"><button>Dene</button></div></form></div>
+<div id="canta" role="dialog" aria-modal="true" aria-label="Çanta" hidden><h1>Çanta</h1><div id="cb2"><h2></h2><div id="cp"><i></i></div><p></p><button id="ct"></button></div><nav id="cl" aria-label="Çantadakiler"></nav><button id="ck">Kapat</button></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Ayarlar" hidden><h2>Duraklatıldı</h2>
+<div class="r"><span>Görüntü kalitesi</span><div class="o"><button data-q="oto">Otomatik</button><button data-q="dusuk">Düşük</button><button data-q="orta">Orta</button><button data-q="yuksek">Yüksek</button></div><small>Otomatik, oyun yavaşlarsa kaliteyi kendisi yavaşça düşürür.</small></div>
+<div class="r"><span>Kare sınırı</span><div class="o"><button data-f="30">30</button><button data-f="60">60</button><button data-f="0">Ekran hızı</button></div><small>30, bilgisayarı en az ısıtan seçenek.</small></div>
+<div class="r"><span>Korku olayları</span><div class="o"><button data-k="1">Açık</button><button data-k="0">Kapalı</button></div><small>Kapalıyken çan çalmaz, kimse peşine düşmez, eşyalar yer değiştirmez.</small></div>
+<div class="r"><label for="hiz">Yürüme hızı</label><input id="hiz" type="range" min="0.6" max="1.6" step="0.1"></div>
+<div class="r"><label for="vol">Ses</label><input id="vol" type="range" min="0" max="1" step="0.05"></div>
+<div class="r"><label for="muz">Müzik</label><input id="muz" type="range" min="0" max="1" step="0.05"></div>
+<button id="back">Devam et</button><small class="d">P tuşu performans bilgisini açar.</small></div><div id="err" role="alert" hidden><div><h2></h2><p></p><button id="yenile">Tekrar dene</button><small></small></div></div>
+<script type="importmap">{"imports":{"three":"./k/8403741f90/vendor/three.module.min.js"}}</script>
+<script type="module">
+const S='8403741f90',Q=new URLSearchParams(location.search);let y=S;
+try{const r=await fetch('surum.txt',{cache:'no-store'});if(r.ok)y=(await r.text()).trim()}catch{}
+if(y!==S&&Q.get('s')!==y){Q.set('s',y);location.replace('?'+Q+location.hash)}else await import('./k/'+S+'/main.js');
+</script>
+</body>
+</html>
