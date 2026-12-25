@@ -21,6 +21,7 @@
   "teneke":      {"dosya": ["teneke1.mp3", "teneke2.mp3"], "guc": 0.9, "oynama": 0.08},
   "kirik":       {"dosya": ["kirik1.mp3", "kirik2.mp3", "kirik3.mp3"], "guc": 1, "oynama": 0.04},
   "anahtar":     {"dosya": ["anahtar.mp3"], "guc": 0.9, "oynama": 0.06},
+  "salincak":    {"dosya": ["salincak.mp3"], "guc": 1, "dongu": [0.25, 4.75]},
   "gulus":       {"dosya": ["gulus.mp3"], "guc": 0.9, "oynama": 0.05},
   "uzakGulus":   {"dosya": ["gulus_uzak.mp3"], "guc": 1, "oynama": 0.05}
 }

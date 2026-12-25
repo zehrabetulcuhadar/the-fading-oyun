@@ -78,9 +78,9 @@ body:has(#canta:not([hidden])) :is(#yer,#fps,#yazi,#et,#sag,#tb,#mb,#hb,#help,#s
 <div class="r"><label for="vol">Ses</label><input id="vol" type="range" min="0" max="1" step="0.05"></div>
 <div class="r"><label for="muz">Müzik</label><input id="muz" type="range" min="0" max="1" step="0.05"></div>
 <button id="back">Devam et</button><small class="d">P tuşu performans bilgisini açar.</small></div><div id="err" role="alert" hidden><div><h2></h2><p></p><button id="yenile">Tekrar dene</button><small></small></div></div>
-<script type="importmap">{"imports":{"three":"./k/8403741f90/vendor/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"./k/61e6f07a05/vendor/three.module.min.js"}}</script>
 <script type="module">
-const S='8403741f90',Q=new URLSearchParams(location.search);let y=S;
+const S='61e6f07a05',Q=new URLSearchParams(location.search);let y=S;
 try{const r=await fetch('surum.txt',{cache:'no-store'});if(r.ok)y=(await r.text()).trim()}catch{}
 if(y!==S&&Q.get('s')!==y){Q.set('s',y);location.replace('?'+Q+location.hash)}else await import('./k/'+S+'/main.js');
 </script>

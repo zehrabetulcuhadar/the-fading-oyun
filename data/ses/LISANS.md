@@ -28,6 +28,7 @@ olduğunu proje sahibi doğruladı (2026-12-25). Lisans sayfası bu ortamdan aç
 | kova1 | fearandloathing, throw-metal-bucket-376704 |
 | kirik1, kirik2, kirik3 | freesound_community, plate-break-1-36468, bord_arber-91000, break06-36414 |
 | anahtar | xpmonster, jingling-keys-419578 |
+| salincak | drebddronefish, creeped-out-childs-swing-122629 (Pixabay; dosya adından) |
 | gulus, gulus_uzak | freesound_community, child-giggle-81205 |
 
 Kullanılmayan: pwlpl, heartbeat-tense-377250 (gücü 25-40 Hz'de, küçük hoparlörde duyulmuyor).
