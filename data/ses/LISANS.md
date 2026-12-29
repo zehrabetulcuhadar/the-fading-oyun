@@ -49,5 +49,19 @@ depolardaki kaynak listelerinden okundu; Freesound sayfaları bu ortamdan açıl
 | mir3 | Cat Politely Meowing | HECKFRICKER | https://freesound.org/people/HECKFRICKER/sounds/669532/ | aynı |
 | tisla2 | catHisses1 | Zabuhailo | https://freesound.org/people/Zabuhailo/sounds/146963/ | aynı |
 | kova2, teneke1, teneke2 | 75 CC0 breaking / falling / hit SFX | rubberduck | https://opengameart.org (rubberduck) | lavenderdotpet/CC0-Public-Domain-Sounds |
+| gok1, gok_uzak2 | 20120202 Bangkok Thunderstorm | kijjaz | https://freesound.org/people/kijjaz/sounds/144891/ | karolpiczak/ESC-50 |
+| gok2 | Thunder | chrscrwfrd18 | https://freesound.org/people/chrscrwfrd18/sounds/156993/ | karolpiczak/ESC-50 |
+| gok3 | Lightening | chrscrwfrd18 | https://freesound.org/people/chrscrwfrd18/sounds/156999/ | karolpiczak/ESC-50 |
+| gok_uzak1 | 20120720Thunder | daveincamas | https://freesound.org/people/daveincamas/sounds/161519/ | karolpiczak/ESC-50 |
+| gok_uzak3 | thunderstorm | raoul_slayer | https://freesound.org/people/raoul_slayer/sounds/101296/ | karolpiczak/ESC-50 |
+| kargalar | ANML_M_Ext_Crows_Flock_Angry2 | conleec | https://freesound.org/people/conleec/sounds/173865/ | karolpiczak/ESC-50 |
+| kopek1, kopek2 | Dog barking at night (nice reflection) | rickyjezz | https://freesound.org/people/rickyjezz/sounds/122104/ | karolpiczak/ESC-50 |
+| ruzgar1 | winter wind 01a | klangfabrik | https://freesound.org/people/klangfabrik/sounds/117504/ | karolpiczak/ESC-50 |
+| ruzgar2 | roaring wind | klangfabrik | https://freesound.org/people/klangfabrik/sounds/117773/ | karolpiczak/ESC-50 |
+| tavuk1, tavuk_urk | Chickens in the hen house, in a farm in the south of Patagonia | felix.blume | https://freesound.org/people/felix.blume/sounds/187549/ | karolpiczak/ESC-50 |
+| tavuk2, tavuk3 | chicken_chatter | jsbarrett | https://freesound.org/people/jsbarrett/sounds/200330/ | karolpiczak/ESC-50 |
+| kuyu_su | Water splash 6 | Adam_N | https://freesound.org/people/Adam_N/sounds/164595/ | karolpiczak/ESC-50 |
+| su_dok | Pouring water 1 | DSPena | https://freesound.org/people/DSPena/sounds/168868/ | karolpiczak/ESC-50 |
+| inek | Cows moo at 10m in an estancia of Tierra del fuego | felix.blume | https://freesound.org/people/felix.blume/sounds/117795/ | karolpiczak/ESC-50 |
 
 ESC-50 veri kümesinin bütünü CC BY-NC'dir; buradan yalnız `LICENSE` dosyasında tek tek CC0 yazan kayıtlar alındı.

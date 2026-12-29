@@ -23,5 +23,15 @@
   "anahtar":     {"dosya": ["anahtar.mp3"], "guc": 0.9, "oynama": 0.06},
   "salincak":    {"dosya": ["salincak.mp3"], "guc": 1, "dongu": [0.25, 4.75]},
   "gulus":       {"dosya": ["gulus.mp3"], "guc": 0.9, "oynama": 0.05},
-  "uzakGulus":   {"dosya": ["gulus_uzak.mp3"], "guc": 1, "oynama": 0.05}
+  "uzakGulus":   {"dosya": ["gulus_uzak.mp3"], "guc": 1, "oynama": 0.05},
+  "gok":         {"dosya": ["gok1.mp3", "gok2.mp3", "gok3.mp3"], "guc": 1.7, "oynama": 0.06},
+  "gokUzak":     {"dosya": ["gok_uzak1.mp3", "gok_uzak2.mp3", "gok_uzak3.mp3"], "guc": 1.2, "oynama": 0.08},
+  "kargalar":    {"dosya": ["kargalar.mp3"], "guc": 1, "oynama": 0.05},
+  "kopek":       {"dosya": ["kopek1.mp3", "kopek2.mp3"], "guc": 0.8, "oynama": 0.04},
+  "ruzgar":      {"dosya": ["ruzgar1.mp3", "ruzgar2.mp3"], "guc": 0.9, "oynama": 0.06},
+  "tavuk":       {"dosya": ["tavuk1.mp3", "tavuk2.mp3", "tavuk3.mp3"], "guc": 0.8, "oynama": 0.07},
+  "tavukUrk":    {"dosya": ["tavuk_urk.mp3"], "guc": 1, "oynama": 0.05},
+  "kuyuSu":      {"dosya": ["kuyu_su.mp3"], "guc": 1.1},
+  "suDok":       {"dosya": ["su_dok.mp3"], "guc": 1},
+  "inek":        {"dosya": ["inek.mp3"], "guc": 0.9, "oynama": 0.04}
 }
